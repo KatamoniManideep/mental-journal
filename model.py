@@ -4,7 +4,7 @@ import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
-from sklearn.feature_extraction.text import TfidfTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
@@ -34,7 +34,7 @@ data["text"] = data["text"].apply(preprocess)
 x= data["text"]
 y= data["label"]
 
-vectorizer = TfidfTransformer()
+vectorizer = TfidfVectorizer()
 x_vec = vectorizer.fit_transform(x)
 
 x_train, x_test,y_train,y_test = train_test_split(
