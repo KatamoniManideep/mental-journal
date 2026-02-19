@@ -1,5 +1,6 @@
 import pandas as pd
 import nltk
+import pickle
 
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
@@ -46,6 +47,12 @@ model.fit(x_train,y_train)
 
 preds = model.predict(x_test)
 print("Accuracy: ",accuracy_score(y_test,preds))
+
+with open("sentiment_model.pkl","wb") as f:
+    pickle.dump(model,f)
+
+with open("sentiment_vectorizer.pkl","wb") as f:
+    pickle.dump(vectorizer,f)
 
 def predict_sentiment(text):
     text = preprocess(text)
